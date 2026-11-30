@@ -179,32 +179,6 @@
    "updatedAt": 1795236349355
   },
   {
-   "id": "mwsv6nslgisaa",
-   "name": "tiệc cưới",
-   "host": "",
-   "bauId": "mwsv6nslmdv63",
-   "bauName": "mc vân trường",
-   "address": "hoàng phat -mũi né",
-   "map": "https://maps.app.goo.gl/ewu3thK9e7WtcFgG6?g_st=ic",
-   "phone": "",
-   "dateType": "am",
-   "date": "2026-12-20",
-   "lunar": {
-    "d": 12,
-    "m": 11,
-    "y": 2026,
-    "leap": 0
-   },
-   "time": "10:00",
-   "repeat": "none",
-   "received": 0,
-   "tip": 0,
-   "note": "",
-   "overrides": {},
-   "createdAt": 1795414076661,
-   "updatedAt": 1795414320858
-  },
-  {
    "id": "mwvxsdhrfwuli",
    "name": "đám cưới ở sài gòn",
    "host": "",
