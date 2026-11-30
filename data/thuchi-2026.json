@@ -460,6 +460,15 @@
    "amount": 150000,
    "note": "",
    "updatedAt": 1796040321622
+  },
+  {
+   "id": "mx381itvhadsp",
+   "date": "2026-11-30",
+   "type": "thu",
+   "cat": "tiemtoc",
+   "amount": 125000,
+   "note": "",
+   "updatedAt": 1796040333715
   }
  ]
 }
