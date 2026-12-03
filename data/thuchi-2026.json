@@ -487,6 +487,15 @@
    "amount": 500000,
    "note": "",
    "updatedAt": 1796133115251
+  },
+  {
+   "id": "mx7f04kmxkgv1",
+   "date": "2026-12-03",
+   "type": "thu",
+   "cat": "botiem",
+   "amount": 520000,
+   "note": "",
+   "updatedAt": 1796293890598
   }
  ]
 }
