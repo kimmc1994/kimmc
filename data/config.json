@@ -203,6 +203,32 @@
    "overrides": {},
    "createdAt": 1795599847503,
    "updatedAt": 1795599848030
+  },
+  {
+   "id": "mx9ynm14oi1rz",
+   "name": "đi đà lạt",
+   "host": "",
+   "bauId": "",
+   "bauName": "",
+   "address": "",
+   "map": "",
+   "phone": "",
+   "dateType": "am",
+   "date": "2026-12-20",
+   "lunar": {
+    "d": 12,
+    "m": 11,
+    "y": 2026,
+    "leap": 0
+   },
+   "time": "12:00",
+   "repeat": "none",
+   "received": 100,
+   "tip": 0,
+   "note": "",
+   "overrides": {},
+   "createdAt": 1796447831369,
+   "updatedAt": 1796447831791
   }
  ],
  "bauShows": [
