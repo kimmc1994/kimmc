@@ -514,6 +514,15 @@
    "amount": 180000,
    "note": "",
    "updatedAt": 1796440932607
+  },
+  {
+   "id": "mx9ukeudhqqhy",
+   "date": "2026-12-04",
+   "type": "thu",
+   "cat": "tiemtoc",
+   "amount": 90000,
+   "note": "",
+   "updatedAt": 1796440963621
   }
  ]
 }
