@@ -229,6 +229,32 @@
    "overrides": {},
    "createdAt": 1796447831369,
    "updatedAt": 1796447831791
+  },
+  {
+   "id": "mxbe309mn0spc",
+   "name": "tiệc báo hỷ",
+   "host": "",
+   "bauId": "mwls0j1kydi5w",
+   "bauName": "A.T-TRẮC QUYỀN",
+   "address": "thiện nghiệp",
+   "map": "",
+   "phone": "",
+   "dateType": "am",
+   "date": "2026-12-10",
+   "lunar": {
+    "d": 2,
+    "m": 11,
+    "y": 2026,
+    "leap": 0
+   },
+   "time": "16:00",
+   "repeat": "none",
+   "received": 1000000,
+   "tip": 0,
+   "note": "",
+   "overrides": {},
+   "createdAt": 1796534210074,
+   "updatedAt": 1796534210513
   }
  ],
  "bauShows": [
