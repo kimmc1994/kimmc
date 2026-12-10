@@ -265,9 +265,16 @@
    "received": 1000000,
    "tip": 0,
    "note": "",
-   "overrides": {},
+   "overrides": {
+    "2026-12-10": {
+     "received": 1000000,
+     "tip": 0,
+     "status": "done",
+     "doneAt": 1796917306314
+    }
+   },
    "createdAt": 1796534210074,
-   "updatedAt": 1796534210513
+   "updatedAt": 1796917306510
   }
  ],
  "bauShows": [
