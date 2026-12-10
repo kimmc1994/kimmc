@@ -122,9 +122,16 @@
    "received": 600000,
    "tip": 0,
    "note": "",
-   "overrides": {},
+   "overrides": {
+    "2026-12-06": {
+     "received": 600000,
+     "tip": 0,
+     "status": "done",
+     "doneAt": 1796910602043
+    }
+   },
    "createdAt": 1794984317556,
-   "updatedAt": 1794992320925
+   "updatedAt": 1796910602279
   },
   {
    "id": "mwlrq3ccow9kz",
