@@ -428,6 +428,15 @@
    },
    "addedAt": 1795100570624,
    "ua": "iPhone (app màn hình chính)"
+  },
+  {
+   "endpoint": "https://web.push.apple.com/QMFGOTVqNsP4sCcjaKHYDtQDuXb_L--u86vZS6cKHofPOgPns3hwagquOmDuHVg3WgOlLHGnhZTO7VBkrUSOkT4knEdbZGlNfWy6t_64jFp3C_h2aT-mcSIF5Wn5EpTcOQsyX0ycFUyUY6wKcsN5kPaUQTxcwxS8y0gllqRb42Y",
+   "keys": {
+    "p256dh": "BEphHVtLX5OWsjuiTelLs9ASdQlr9i24OfRqmDuk58p41lcbJ37zpNmn6PXOmsaIUuEq8uXnxYZQEkyPj0QIhjE",
+    "auth": "HYradWwIN8t1kDxekt4Juw"
+   },
+   "addedAt": 1796917298073,
+   "ua": "iPhone (app màn hình chính)"
   }
  ],
  "sent": {
