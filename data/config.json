@@ -207,9 +207,15 @@
    "received": 1111,
    "tip": 0,
    "note": "ngày 29 đến 1 âm lịch",
-   "overrides": {},
+   "overrides": {
+    "2026-12-08": {
+     "cancelReason": "đi rồi",
+     "status": "cancel",
+     "doneAt": 1796910623250
+    }
+   },
    "createdAt": 1795599847503,
-   "updatedAt": 1795599848030
+   "updatedAt": 1796910624909
   },
   {
    "id": "mx9ynm14oi1rz",
