@@ -550,6 +550,15 @@
    "amount": 180000,
    "note": "",
    "updatedAt": 1796986194049
+  },
+  {
+   "id": "mxiv73pt42kms",
+   "date": "2026-12-11",
+   "type": "thu",
+   "cat": "tiemtoc",
+   "amount": 85000,
+   "note": "",
+   "updatedAt": 1796986217873
   }
  ]
 }
