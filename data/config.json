@@ -275,32 +275,6 @@
    },
    "createdAt": 1796534210074,
    "updatedAt": 1796917306510
-  },
-  {
-   "id": "mxicfm5incs41",
-   "name": "tróng show",
-   "host": "",
-   "bauId": "",
-   "bauName": "",
-   "address": "",
-   "map": "",
-   "phone": "",
-   "dateType": "am",
-   "date": "2026-12-12",
-   "lunar": {
-    "d": 4,
-    "m": 11,
-    "y": 2026,
-    "leap": 0
-   },
-   "time": "17:01",
-   "repeat": "none",
-   "received": 11,
-   "tip": 0,
-   "note": "",
-   "overrides": {},
-   "createdAt": 1796954702310,
-   "updatedAt": 1796954702803
   }
  ],
  "bauShows": [
