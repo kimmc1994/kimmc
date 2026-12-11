@@ -275,32 +275,6 @@
    },
    "createdAt": 1796534210074,
    "updatedAt": 1796917306510
-  },
-  {
-   "id": "mxifnjoehufnk",
-   "name": "cưới",
-   "host": "",
-   "bauId": "",
-   "bauName": "",
-   "address": "",
-   "map": "",
-   "phone": "",
-   "dateType": "am",
-   "date": "2026-12-12",
-   "lunar": {
-    "d": 4,
-    "m": 11,
-    "y": 2026,
-    "leap": 0
-   },
-   "time": "16:00",
-   "repeat": "none",
-   "received": 11,
-   "tip": 0,
-   "note": "",
-   "overrides": {},
-   "createdAt": 1796960111198,
-   "updatedAt": 1796960111376
   }
  ],
  "bauShows": [
