@@ -99,15 +99,16 @@
     state.vapidPublic = j.vapidPublic || null;
     state.pushDevices = j.pushDevices || [];
     state.lastPushAt = j.lastPushAt || 0;
+    state.pill = j.pill || null;
     saveCache();
   }
   function saveCache() {
-    try { localStorage.setItem('kim_cache', JSON.stringify({ shows: state.shows, baus: state.baus, entries: state.entries, years: state.years, storage: state.storage, vapidPublic: state.vapidPublic })); } catch (e) { }
+    try { localStorage.setItem('kim_cache', JSON.stringify({ shows: state.shows, baus: state.baus, entries: state.entries, years: state.years, storage: state.storage, vapidPublic: state.vapidPublic, pill: state.pill })); } catch (e) { }
   }
   function loadCache() {
     try {
       var c = JSON.parse(localStorage.getItem('kim_cache') || 'null');
-      if (c) { state.shows = c.shows || []; state.baus = c.baus || []; state.entries = c.entries || {}; state.years = c.years || []; state.storage = c.storage || null; state.vapidPublic = c.vapidPublic || null; }
+      if (c) { state.shows = c.shows || []; state.baus = c.baus || []; state.entries = c.entries || {}; state.years = c.years || []; state.storage = c.storage || null; state.vapidPublic = c.vapidPublic || null; state.pill = c.pill || null; }
     } catch (e) { }
   }
   // Lịch show công khai cho máy chưa đăng nhập
@@ -407,30 +408,36 @@
     if (s === C.addDays(t, 2)) return 'Ngày kia';
     return C.weekday(s);
   }
+  // 1 dòng show trong khung ngày: viền + nền theo buổi (sáng cam, trưa cam đậm, chiều xanh, tối tím)
   function showRow(o) {
     var sh = o.show, P = C.period(sh.time);
-    var place = sh.address ? '📍 ' + esc(sh.address) : '';
-    return '<button class="srow-show" data-act="open-show" data-id="' + sh.id + '" data-d="' + o.iso + '">' +
-      '<span class="ss-time t-' + P.key + '-soft"><b>' + P.clock + '</b><small>' + P.name.toLowerCase() + '</small></span>' +
-      '<span class="ss-main"><span class="ss-name">' + esc(sh.name) + '</span>' +
-      (place ? '<span class="ss-place">' + place + '</span>' : '') + '</span>' +
-      '<span class="ss-chev">' + icon('chevR') + '</span></button>';
+    return '<button class="si si-' + P.key + '" data-act="open-show" data-id="' + sh.id + '" data-d="' + o.iso + '">' +
+      '<span class="si-t">' + P.icon + ' ' + P.name + ' · ' + P.clock + '</span>' +
+      '<span class="si-n">' + esc(sh.name) + '</span>' +
+      (sh.address ? '<span class="si-p">📍 ' + esc(sh.address) + '</span>' : '') + '</button>';
+  }
+  // 1 khung cho 1 ngày: ngày ở bên trái, các show của ngày đó xếp bên phải
+  function dayBlock(iso, items) {
+    var p = C.parse(iso), L = C.toLunar(iso), lab = dayLabel(iso), t = todayISO();
+    return '<div class="sday2' + (iso === t ? ' is-today' : '') + '">' +
+      '<div class="sd2-date"><b>' + p.d + '</b><span>Th ' + p.m + '</span>' +
+      '<em>' + (lab !== C.weekday(iso) ? lab : C.weekdayShort(iso)) + '</em><small>Âm ' + L.day + '/' + L.month + (L.leap ? 'N' : '') + '</small></div>' +
+      '<div class="sd2-items">' + (items.length > 1 ? '<div class="sd2-n">' + items.length + ' show trong ngày</div>' : '') + items.map(showRow).join('') + '</div></div>';
+  }
+  function groupByDay(list) {
+    var groups = [], last = null;
+    list.forEach(function (o) {
+      if (!last || last.iso !== o.iso) { last = { iso: o.iso, items: [] }; groups.push(last); }
+      last.items.push(o);
+    });
+    return groups;
   }
   function showSchedule() {
     var t = todayISO(), now = Date.now();
     var occ = C.activeOcc(state.shows, t, C.addDays(t, 45)).filter(function (o) { return !C.money(o.show, o.iso).status && C.showTimeUTC(o.iso, o.show.time) > now; });
-    var shown = occ.slice(0, 8), groups = [], last = null;
-    shown.forEach(function (o) {
-      if (!last || last.iso !== o.iso) { last = { iso: o.iso, items: [] }; groups.push(last); }
-      last.items.push(o);
-    });
-    var body = groups.length ? groups.map(function (g) {
-      var p = C.parse(g.iso), L = C.toLunar(g.iso);
-      return '<div class="sday"><div class="sday-h"><span class="sday-d">' + p.d + '<small>/' + p.m + '</small></span><span><b>' + dayLabel(g.iso) + '</b>' +
-        (dayLabel(g.iso) !== C.weekday(g.iso) ? ' · ' + C.weekday(g.iso) : '') + '<br><small>Âm ' + L.day + '/' + L.month + (L.leap ? ' nhuận' : '') + '</small></span>' +
-        (g.items.length > 1 ? '<span class="sday-n">' + g.items.length + ' show</span>' : '') + '</div>' +
-        g.items.map(showRow).join('') + '</div>';
-    }).join('') : '<p class="empty-state">45 ngày tới chưa có show nào.</p>';
+    var shown = occ.slice(0, 10), groups = groupByDay(shown);
+    var body = groups.length ? '<div class="sday2-list">' + groups.map(function (g) { return dayBlock(g.iso, g.items); }).join('') + '</div>'
+      : '<p class="empty-state">45 ngày tới chưa có show nào.</p>';
     return '<section class="card glass"><div class="sec-h"><h2>Lịch show</h2><button class="btn btn-sm btn-primary" data-act="add-show">' + icon('plus') + ' Thêm show</button></div>' +
       body + (occ.length > shown.length ? '<button class="btn btn-sm more" data-act="tab" data-view="shows">Xem tất cả ' + occ.length + ' show sắp tới</button>' : '') + '</section>';
   }
@@ -450,7 +457,7 @@
       '<div class="hero-chips">' + (todayShows ? '<span class="chip-show">🎤 Hôm nay có ' + todayShows + ' show</span>' : '<span class="chip-soft">Hôm nay không có show</span>') +
       hs.map(function (x) { return '<span class="chip-hol ' + x.type + '">🎉 ' + esc(x.name) + '</span>'; }).join('') + '</div></section>';
     if (!logged()) { $('#view-home').innerHTML = h + showSchedule() + calendarBlock(); return; }
-    h += notifyBlock() + confirmBlock() + phoneAlert();
+    h += pillBlock() + notifyBlock() + confirmBlock() + phoneAlert();
     h += '<div class="wide-2">' + showSchedule() + statsBlock(true) + '</div>';
     h += calendarBlock();
     $('#view-home').innerHTML = h;
@@ -458,6 +465,52 @@
 
   var YEAR_COLORS = ['#16A34A', '#2563EB', '#E11D48', '#D97706', '#7C3AED'];
   function yearColor(y) { return YEAR_COLORS[((y - 2026) % 5 + 5) % 5]; }
+
+  /* ---------- Lịch uống thuốc chu kỳ 28 viên ---------- */
+  // Chỉ hiện trên máy đã đăng nhập và khi quản trị bật ON trong Cài đặt
+  function pillOn() { return logged() && state.pill && state.pill.on && state.pill.date; }
+  function pillBlock() {
+    if (!pillOn()) return '';
+    var t = todayISO(), n = C.pillNo(state.pill, t), tm = C.pillNo(state.pill, C.addDays(t, 1));
+    var left = 28 - n, endDay = C.addDays(t, left);
+    var dots = ''; for (var i = 1; i <= 28; i++) dots += '<i class="' + (i < n ? 'done' : i === n ? 'now' : '') + '" title="Viên ' + i + '">' + (i === n ? i : '') + '</i>';
+    return '<section class="card pill-card"><div class="pill-top"><div class="pill-ic">💊</div>' +
+      '<div class="pill-txt"><div class="pill-lbl">Hôm nay uống</div><div class="pill-big">Viên số <b>' + n + '</b><span> / 28</span></div></div></div>' +
+      '<div class="pill-dots" aria-label="Viên ' + n + ' trên 28">' + dots + '</div>' +
+      '<div class="pill-foot"><span>Ngày mai: <b>viên ' + tm + '</b></span><span>' + (left ? 'Hết vỉ ngày <b>' + dm(endDay) + '</b> (còn ' + left + ' viên)' : '<b>Hôm nay là viên cuối vỉ</b>, mai bắt đầu vỉ mới') + '</span></div></section>';
+  }
+  function pillSettings() {
+    var pl = state.pill || {}, t = todayISO();
+    var on = !!pl.on, curNum = pl.date ? C.pillNo(pl, t) : 1;
+    var opts = ''; for (var i = 1; i <= 28; i++) opts += '<option value="' + i + '"' + (i === curNum ? ' selected' : '') + '>Viên số ' + i + '</option>';
+    return '<section class="card glass"><div class="sec-h"><h2>💊 Lịch uống thuốc (28 viên)</h2>' +
+      '<button class="switch' + (on ? ' on' : '') + '" data-act="pill-toggle" role="switch" aria-checked="' + on + '" aria-label="Bật tắt hiển thị lịch uống thuốc"><i></i><span>' + (on ? 'ON' : 'OFF') + '</span></button></div>' +
+      '<p class="hint" style="margin-top:0">Bật ON thì trang chủ hiện <b>viên số hôm nay</b> (1 → 28 rồi quay lại 1), và bản tin buổi sáng nhắc số viên. Chỉ hiện trên máy đã đăng nhập.</p>' +
+      '<div class="grid2"><div class="field"><label for="pill-date">Ngày</label><input class="inp" type="date" id="pill-date" value="' + t + '"></div>' +
+      '<div class="field"><label for="pill-num">Ngày đó uống viên số</label><select class="inp" id="pill-num">' + opts + '</select></div></div>' +
+      '<div class="preview" id="pill-prev"></div>' +
+      '<button class="btn btn-primary" data-act="save-pill" style="margin-top:10px">Lưu lịch uống thuốc</button></section>';
+  }
+  function pillPreview() {
+    var el = $('#pill-prev'); if (!el) return;
+    var d = $('#pill-date').value, n = +$('#pill-num').value, t = todayISO();
+    if (!d) { el.textContent = 'Chọn ngày'; return; }
+    var tmp = { date: d, num: n };
+    el.innerHTML = 'Hôm nay ' + dm(t) + ': <b>viên ' + C.pillNo(tmp, t) + '</b> · Ngày mai ' + dm(C.addDays(t, 1)) + ': <b>viên ' + C.pillNo(tmp, C.addDays(t, 1)) + '</b>';
+  }
+  function savePill(btn, onOverride) {
+    var d = $('#pill-date') ? $('#pill-date').value : (state.pill && state.pill.date), n = $('#pill-num') ? +$('#pill-num').value : (state.pill && state.pill.num);
+    if (!d || !n) return toast('Chọn ngày và viên số', 'err');
+    var on = onOverride != null ? onOverride : (state.pill ? !!state.pill.on : true);
+    if (onOverride == null && !state.pill) on = true;
+    var pill = { on: on, date: d, num: n };
+    if (btn) busy(btn, true);
+    api('/api/data', { method: 'POST', body: JSON.stringify({ action: 'setPill', pill: pill }) }).then(function (j) {
+      state.pill = j.pill || pill; saveCache();
+      toast(onOverride != null ? (on ? 'Đã BẬT hiển thị lịch uống thuốc' : 'Đã TẮT hiển thị lịch uống thuốc') : 'Đã lưu: hôm nay uống viên ' + C.pillNo(state.pill, todayISO()));
+      render();
+    }).catch(function (e) { if (btn) busy(btn, false); toast(e.message, 'err'); });
+  }
 
   /* ---------- Bật số thông báo trên icon ---------- */
   function isIOS() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
@@ -649,16 +702,17 @@
       var p = C.parse(s), L = C.toLunar(s), hs = C.holidays(s);
       var b = '<div class="day-head"><div class="hero-day sm">' + p.d + '</div><div><div class="hero-wd">' + C.weekday(s) + ', ' + dmy(s) + '</div><div class="hint">Âm lịch: ' + lunarTxt(L) + ' năm ' + C.canChi(L.year) + '</div></div></div>';
       if (hs.length) b += '<div class="row-btns">' + hs.map(function (x) { return '<span class="pill">🎉 ' + esc(x.name) + '</span>'; }).join('') + '</div>';
+      if (pillOn()) b += '<div class="pill-day">💊 Ngày này uống <b>viên số ' + C.pillNo(state.pill, s) + '</b> / 28</div>';
       var f;
       if (logged()) {
         var occ = C.occList(state.shows, s, s), es = entriesOf(s), S = sumRange(s, s);
-        b += '<h3 class="sub-h">Show trong ngày</h3>' + (occ.length ? '<div class="stack">' + occ.map(function (o) { return showCard(o, true); }).join('') + '</div>' : '<p class="hint">Chưa có show.</p>');
+        b += '<h3 class="sub-h">Show trong ngày</h3>' + (occ.length ? '<div class="stack">' + dayCards(occ, true) + '</div>' : '<p class="hint">Chưa có show.</p>');
         b += '<h3 class="sub-h">Thu chi trong ngày</h3>' + (es.length ? '<div class="stack">' + es.map(entryRow).join('') + '</div>' : '<p class="hint">Chưa ghi thu chi.</p>') +
           '<div style="margin-top:8px">' + line('Tổng thu (gồm show)', S.thu, 'pos') + line('Tổng chi', S.chi, 'neg') + line('Còn lại', S.con, S.con < 0 ? 'neg' : 'pos') + '</div>';
         f = '<button class="btn btn-add-money" data-act="add-entry" data-d="' + s + '">' + icon('plus') + ' Thêm Thu Chi</button><button class="btn btn-primary" data-act="add-show" data-d="' + s + '">' + icon('plus') + ' Thêm show</button>';
       } else {
         var occP = C.activeOcc(state.shows, s, s);
-        b += '<h3 class="sub-h">Show trong ngày</h3>' + (occP.length ? '<div class="stack">' + occP.map(function (o) { return showCard(o, true); }).join('') + '</div>' : '<p class="hint">Chưa có show.</p>');
+        b += '<h3 class="sub-h">Show trong ngày</h3>' + (occP.length ? '<div class="stack">' + dayCards(occP, true) + '</div>' : '<p class="hint">Chưa có show.</p>');
         f = '';
       }
       openSheet('Chi tiết ngày', b, f);
@@ -672,7 +726,7 @@
   }
 
   /* ---------- Thẻ show ---------- */
-  function showCard(o, compact) {
+  function showCard(o, compact, bodyOnly) {
     var sh = o.show, s = o.iso, p = C.parse(s), L = C.toLunar(s), P = C.period(sh.time), m = C.money(sh, s);
     var st = statusOf(sh, s), past = st !== 'future', bn = bauName(sh), bau = bauOf(sh);
     var stTag = st === 'done' ? '<div class="st st-done">✅ Đã hoàn thành</div>' : st === 'cancel' ? '<div class="st st-cancel">❌ Đã hủy — không tính tiền</div>' + (m.cancelReason ? '<div class="cx-reason">📝 Lý do hủy: ' + esc(m.cancelReason) + '</div>' : '') : st === 'pending' ? '<div class="st st-pend">⏳ Chờ xác nhận hoàn thành</div>' : '';
@@ -692,10 +746,9 @@
             '<button class="btn btn-sm" data-act="reset-show" data-id="' + sh.id + '" data-d="' + s + '">↩️ Khôi phục show</button>';
     var pub = !logged();
     if (pub) actions = st === 'future' ? '<button class="btn btn-sm" data-act="ics" data-id="' + sh.id + '" data-d="' + s + '">' + icon('alarm') + ' Thêm vào lịch nhắc</button>' : '';
-    return '<article class="show-card ' + (compact ? 'inner' : 'glass') + (past ? ' past' : '') + (st === 'cancel' ? ' cancelled' : '') + '">' +
-      '<div class="sc-date"><div class="sc-d">' + p.d + '</div><div class="sc-m">Tháng ' + p.m + '</div><div class="sc-l">' + L.day + '/' + L.month + (L.leap ? 'N' : '') + ' âm</div></div>' +
-      '<div class="sc-body"><span class="tbadge t-' + P.key + '">' + P.icon + ' Show ' + P.name.toLowerCase() + ' · ' + P.clock + '</span>' +
-      '<h3>' + esc(sh.name) + '</h3><div class="hint">' + C.weekday(s) + ', ' + dmy(s) + rep + '</div>' + stTag +
+    var dateBox = '<div class="sc-date"><div class="sc-d">' + p.d + '</div><div class="sc-m">Tháng ' + p.m + '</div><div class="sc-l">' + L.day + '/' + L.month + (L.leap ? 'N' : '') + ' âm</div></div>';
+    var body = '<div class="sc-body"><span class="tbadge t-' + P.key + '">' + P.icon + ' Show ' + P.name.toLowerCase() + ' · ' + P.clock + '</span>' +
+      '<h3>' + esc(sh.name) + '</h3>' + (bodyOnly ? (rep ? '<div class="hint">' + rep.replace(/^ · /, '') + '</div>' : '') : '<div class="hint">' + C.weekday(s) + ', ' + dmy(s) + rep + '</div>') + stTag +
       '<div class="info">' +
       (sh.host ? '<div>' + icon('user') + '<span>Chủ tiệc: <b>' + esc(sh.host) + '</b></span></div>' : '') +
       (sh.address ? '<div class="place">' + icon('pin') + '<span>Địa điểm: ' + esc(sh.address) + '</span></div>' : '') +
@@ -714,7 +767,18 @@
       actions + (pub ? '' :
       '<button class="btn btn-sm" data-act="edit-show" data-id="' + sh.id + '">' + icon('edit') + ' Sửa</button>' +
       '<button class="btn btn-sm danger" data-act="del-show" data-id="' + sh.id + '" aria-label="Xóa show">' + icon('trash') + '</button>') +
-      '</div></div></article>';
+      '</div></div>';
+    if (bodyOnly) return '<div class="sc-item sc-' + P.key + (st === 'cancel' ? ' cancelled' : '') + '">' + body + '</div>';
+    return '<article class="show-card ' + (compact ? 'inner' : 'glass') + (past ? ' past' : '') + (st === 'cancel' ? ' cancelled' : '') + '">' + dateBox + body + '</article>';
+  }
+  // Nhiều show cùng 1 ngày: 1 khung, ngày hiện 1 lần, các show xếp chồng có màu theo buổi
+  function dayCards(items, compact) {
+    if (items.length === 1) return showCard(items[0], compact);
+    var o = items[0], p = C.parse(o.iso), L = C.toLunar(o.iso), past = o.iso < todayISO();
+    return '<article class="show-card multi ' + (compact ? 'inner' : 'glass') + (past ? ' past' : '') + '">' +
+      '<div class="sc-date"><div class="sc-d">' + p.d + '</div><div class="sc-m">Tháng ' + p.m + '</div><div class="sc-l">' + L.day + '/' + L.month + (L.leap ? 'N' : '') + ' âm</div>' +
+      '<div class="sc-cnt">' + items.length + ' show</div></div>' +
+      '<div class="sc-stack">' + items.map(function (x) { return showCard(x, compact, true); }).join('') + '</div></article>';
   }
 
   /* ---------- Trang Show ---------- */
@@ -749,7 +813,7 @@
     var t = todayISO(), q = C.fold(state.showQuery.trim());
     var occ = state.showFilter === 'upcoming' ? C.occList(state.shows, t, C.addDays(t, 365)) : C.occList(state.shows, C.addDays(t, -730), C.addDays(t, -1)).reverse();
     if (q) occ = occ.filter(function (o) { return C.fold([o.show.name, o.show.host, o.show.address, bauName(o.show), o.show.phone].join(' ')).indexOf(q) >= 0; });
-    box.innerHTML = occ.length ? occ.slice(0, 150).map(function (o) { return showCard(o); }).join('')
+    box.innerHTML = occ.length ? groupByDay(occ.slice(0, 150)).map(function (g) { return dayCards(g.items); }).join('')
       : '<div class="card glass empty-state">' + (state.shows.length ? 'Không có show phù hợp.' : 'Chưa có show nào. Bấm “Thêm show” để bắt đầu.') + '</div>';
   }
 
@@ -1298,6 +1362,8 @@
       (state.lastPushAt ? ' Lần gửi nhắc gần nhất: ' + fmtDT(state.lastPushAt) + '.' : ' Chưa gửi lần nào.') + '</p>' +
       '<p class="hint">Muốn chắc chắn hơn: trên mỗi thẻ show bấm <b>“Thêm vào lịch nhắc”</b> → Lịch của điện thoại mở ra → bấm <b>Thêm tất cả</b>. Lịch sẽ tự nhắc trước 3 ngày, 1 ngày và 1 tiếng.</p></section>';
 
+    h += pillSettings();
+
     var ys = yearsList();
     h += '<section class="card glass"><h2>🗑️ Xóa dữ liệu theo năm</h2><p class="hint" style="margin-top:0">Xóa toàn bộ thu chi của năm đã chọn và các show không lặp lại của năm đó, cho nhẹ dung lượng. Năm đã qua: gõ lại số năm để xác nhận. <b>Năm hiện tại: phải nhập lại mật khẩu.</b> Nên tải file sao lưu trước.</p>' +
       (ys.length ? '<div class="row-btns"><select class="inp" id="del-year" style="width:auto;min-width:130px">' + ys.map(function (y) { return '<option value="' + y + '">' + y + (Number(y) >= new Date().getFullYear() ? ' (năm hiện tại)' : '') + '</option>'; }).join('') + '</select>' +
@@ -1314,6 +1380,7 @@
       '<button class="btn danger" data-act="logout">' + icon('out') + ' Đăng xuất</button></section>';
     h += '<section class="card glass"><div class="sec-h"><h2>🔌 Kiểm tra kết nối dữ liệu</h2><button class="btn btn-sm btn-primary" data-act="check-conn">Kiểm tra lại</button></div><div id="conn-out">' + connHTML() + '</div></section>';
     $('#view-settings').innerHTML = h;
+    pillPreview();
     if (!state.conn || Date.now() - state.conn.at > 60000) checkConn();
   }
   function connHTML() {
@@ -1463,7 +1530,7 @@
   // Các nút cần phiên sửa (mật khẩu, 20 phút)
   var EDIT_ACTS = {};
   ['add-show', 'edit-show', 'del-show', 'show-money', 'confirm-show', 'cancel-show', 'reset-show', 'add-bau', 'edit-bau', 'del-bau',
-    'add-entry', 'edit-entry', 'del-entry', 'del-year', 'add-bank', 'edit-bank', 'del-bank'].forEach(function (k) { EDIT_ACTS[k] = 1; });
+    'add-entry', 'edit-entry', 'del-entry', 'del-year', 'save-pill', 'pill-toggle', 'add-bank', 'edit-bank', 'del-bank'].forEach(function (k) { EDIT_ACTS[k] = 1; });
   var ACT = {
     'close-sheet': function () { closeSheet(); },
     tab: function (el) {
@@ -1558,6 +1625,8 @@
       }).catch(function (e) { toast(e.message, 'err'); }).then(function () { render(); });
     },
     'check-conn': function (el) { checkConn(el); },
+    'save-pill': function (el) { savePill(el); },
+    'pill-toggle': function () { savePill(null, !(state.pill && state.pill.on)); },
     'add-bank': function () { openBank(); },
     'edit-bank': function (el) { openBank(el.dataset.id); },
     'del-bank': function (el) { delBank(el.dataset.id); },
@@ -1602,6 +1671,7 @@
     if (t.closest && t.closest('#show-form')) updateShowPreview();
     if (t.id === 'money-date' && t.value) { state.moneyDate = t.value; renderMoney(); }
     if (t.id === 'ef-date' && t.value) { $('#ef-lunar').textContent = 'Âm lịch: ' + lunarTxt(C.toLunar(t.value)); }
+    if (t.id === 'pill-date' || t.id === 'pill-num') pillPreview();
     if (t.id === 'bk-file' && t.files && t.files[0]) {
       readQr(t.files[0]).then(function (d) {
         state.bankQr = d; $('#bk-qr-prev').innerHTML = '<img src="' + d + '" alt="">';

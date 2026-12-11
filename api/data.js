@@ -76,12 +76,22 @@ module.exports = async (req, res) => {
         entries: (tc.data && tc.data.entries) || [],
         storage: storageInfo(files), vapidPublic: keys ? keys.publicKey : null,
         pushDevices: (c.pushSubs || []).map(x => ({ ua: x.ua || '', addedAt: x.addedAt || 0, id: String(x.endpoint || '').slice(-12) })),
-        lastPushAt: c.lastPushAt || 0
+        lastPushAt: c.lastPushAt || 0,
+        pill: c.pill || null
       });
     }
     if (req.method !== 'POST') return res.status(405).json({ error: 'Phương thức không hỗ trợ' });
     const b = req.body || {};
 
+    // Lịch uống thuốc chu kỳ 28 viên: { on, date: ngày mốc, num: viên số của ngày mốc }
+    if (b.action === 'setPill') {
+      const v = b.pill || {};
+      const num = Math.round(Number(v.num));
+      if (!ISO.test(v.date || '') || !(num >= 1 && num <= 28)) return res.status(400).json({ error: 'Chọn ngày và viên số từ 1 đến 28' });
+      const pill = { on: !!v.on, date: v.date, num, updatedAt: Date.now() };
+      await gh.updateFile('config.json', DEF_CFG, c => { c.pill = pill; }, 'Cài đặt lịch uống thuốc');
+      return res.status(200).json({ ok: true, pill });
+    }
     if (b.action === 'deleteYear') {
       const y = String(b.year || '');
       if (!/^\d{4}$/.test(y)) return res.status(400).json({ error: 'Năm không hợp lệ' });

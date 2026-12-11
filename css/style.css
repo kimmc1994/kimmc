@@ -739,3 +739,72 @@ h2 { font-weight: 800; }
 /* Trang chia sẻ cho khách: chỉ có số tài khoản */
 body.share-mode .tabbar, body.share-mode #hdr-right { display: none; }
 body.share-mode .app { padding-bottom: 40px; }
+
+/* ================= Bản 14: lịch show gộp theo ngày ================= */
+.sday2-list { display: grid; gap: 10px; }
+.sday2 { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 10px; border-radius: 20px; background: var(--glass-lite); border: 1px solid var(--hair); }
+.sday2.is-today { border: 1.5px solid rgba(37, 99, 235, .45); background: rgba(37, 99, 235, .06); }
+.sd2-date { display: grid; align-content: start; justify-items: center; text-align: center; line-height: 1.15; padding-top: 2px; }
+.sd2-date b { font-size: 28px; font-weight: 900; color: #E11D48; letter-spacing: -.02em; }
+.sd2-date span { font-size: 12.5px; font-weight: 700; color: var(--text3); }
+.sd2-date em { font-style: normal; font-size: 12.5px; font-weight: 800; color: var(--text); margin-top: 4px; }
+.sday2.is-today .sd2-date em { color: #1D4ED8; }
+.sd2-date small { font-size: 11.5px; color: var(--text3); margin-top: 2px; }
+.sd2-items { display: grid; gap: 6px; min-width: 0; }
+.sd2-n { font-size: 12.5px; font-weight: 800; color: var(--text3); }
+.si { display: grid; gap: 1px; text-align: left; border: 0; border-left: 4px solid var(--c); background: var(--bg-c); border-radius: 12px; padding: 7px 10px; color: var(--text); width: 100%; min-width: 0; }
+.si-t { font-size: 13px; font-weight: 800; color: var(--c-ink); }
+.si-n { font-size: 16px; font-weight: 800; color: #066b00; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.si-p { font-size: 14.5px; font-weight: 800; color: #ff0000; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.si-sang  { --c: #F59E0B; --bg-c: rgba(245, 158, 11, .12); --c-ink: #B45309; }
+.si-trua  { --c: #EA580C; --bg-c: rgba(234, 88, 12, .11); --c-ink: #C2410C; }
+.si-chieu { --c: #3B82F6; --bg-c: rgba(59, 130, 246, .11); --c-ink: #1D4ED8; }
+.si-toi, .si-dem { --c: #7C3AED; --bg-c: rgba(124, 58, 237, .11); --c-ink: #6D28D9; }
+.si-none  { --c: #9CA3AF; --bg-c: var(--fill); --c-ink: var(--text2); }
+@media (hover: hover) { .si:hover { filter: brightness(.97); } }
+@media (prefers-color-scheme: dark) {
+  .si-n { color: #4ADE80; } .si-p { color: #FF6B6B; }
+  .si-sang { --c-ink: #FCD34D; } .si-trua { --c-ink: #FDBA74; } .si-chieu { --c-ink: #93C5FD; } .si-toi, .si-dem { --c-ink: #C4B5FD; }
+}
+/* Thẻ show nhiều show cùng ngày (tab Show, chi tiết ngày) */
+.show-card.multi .sc-stack { display: grid; gap: 10px; min-width: 0; }
+.sc-item { border-left: 4px solid var(--c); background: var(--bg-c); border-radius: 14px; padding: 10px 10px 10px 12px; min-width: 0; }
+.sc-item .sc-body { min-width: 0; }
+.sc-sang { --c: #F59E0B; --bg-c: rgba(245, 158, 11, .09); }
+.sc-trua { --c: #EA580C; --bg-c: rgba(234, 88, 12, .08); }
+.sc-chieu { --c: #3B82F6; --bg-c: rgba(59, 130, 246, .08); }
+.sc-toi, .sc-dem { --c: #7C3AED; --bg-c: rgba(124, 58, 237, .08); }
+.sc-none { --c: #9CA3AF; --bg-c: var(--fill); }
+.sc-item.cancelled h3 { text-decoration: line-through; opacity: .7; }
+.sc-cnt { margin-top: 6px; padding-top: 5px; border-top: 1px solid rgba(214, 67, 94, .25); font-size: 12.5px; font-weight: 800; }
+
+/* ================= Lịch uống thuốc ================= */
+.pill-card { background: linear-gradient(135deg, rgba(236, 72, 153, .14), rgba(168, 85, 247, .14)); border: 1.5px solid rgba(219, 39, 119, .35); border-radius: 24px; display: grid; gap: 10px; }
+.pill-top { display: flex; align-items: center; gap: 14px; }
+.pill-ic { width: 56px; height: 56px; flex: none; border-radius: 18px; background: #fff; display: grid; place-items: center; font-size: 30px; box-shadow: 0 4px 12px rgba(219, 39, 119, .2); }
+.pill-lbl { font-size: 14px; font-weight: 800; color: #9D174D; }
+.pill-big { font-size: 22px; font-weight: 800; color: #831843; line-height: 1.1; }
+.pill-big b { font-size: 44px; font-weight: 900; color: #DB2777; letter-spacing: -.02em; }
+.pill-big span { font-size: 18px; color: #9D174D; font-weight: 700; }
+.pill-dots { display: grid; grid-template-columns: repeat(14, 1fr); gap: 5px; }
+.pill-dots i { aspect-ratio: 1; border-radius: 50%; background: rgba(255, 255, 255, .85); border: 1.5px solid rgba(219, 39, 119, .35); display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 900; color: #fff; }
+.pill-dots i.done { background: rgba(219, 39, 119, .35); border-color: transparent; }
+.pill-dots i.now { background: #DB2777; border-color: #DB2777; transform: scale(1.25); box-shadow: 0 2px 8px rgba(219, 39, 119, .45); }
+.pill-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 14.5px; color: #831843; }
+.pill-day { margin: 10px 0 4px; padding: 9px 12px; border-radius: 14px; background: rgba(219, 39, 119, .1); color: #9D174D; font-size: 15.5px; }
+@media (prefers-color-scheme: dark) {
+  .pill-lbl, .pill-big, .pill-big span, .pill-foot, .pill-day { color: #FBCFE8; }
+  .pill-big b { color: #F9A8D4; } .pill-ic { background: rgba(255, 255, 255, .1); }
+  .pill-dots i { background: rgba(255, 255, 255, .08); }
+}
+/* Công tắc ON / OFF */
+.switch { border: 0; display: inline-flex; align-items: center; gap: 8px; background: none; padding: 4px; font-weight: 900; font-size: 14px; color: var(--text3); }
+.switch i { width: 52px; height: 30px; border-radius: 15px; background: #D1D5DB; position: relative; transition: background .2s; }
+.switch i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0, 0, 0, .25); transition: transform .2s; }
+.switch.on i { background: #22C55E; }
+.switch.on i::after { transform: translateX(22px); }
+.switch.on { color: #15803D; }
+.pill-dots { grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; }
+.pill-dots i { min-width: 0; width: 100%; font-size: 10px; }
+.pill-dots i.now { transform: scale(1.2); }
+.pill-card { overflow: hidden; }

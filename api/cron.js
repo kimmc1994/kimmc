@@ -86,14 +86,18 @@ module.exports = async (req, res) => {
     let morning = sent[mk] ? 'đã gửi sáng nay' : 'chưa tới giờ (' + MORNING_HOUR + 'h)';
     if (hour >= MORNING_HOUR && !sent[mk]) {
       newKeys.push(mk);
-      if (badge > 0) {
+      const pillOn = cfg.pill && cfg.pill.on;
+      const pn = pillOn ? Core.pillNo(cfg.pill, today) : 0;
+      if (badge > 0 || pn) {
         const parts = [];
+        if (pn) parts.push(`💊 Hôm nay uống viên số ${pn}/28`);
         if (C.todayShows.length) parts.push(`Hôm nay ${C.todayShows.length} show: ` + C.todayShows.map(line).join('; '));
         if (C.pending.length) parts.push(`⏳ ${C.pending.length} show chờ xác nhận hoàn thành`);
         const phones = (cfg.shows || []).filter(s => fakePhone(s.phone) && !((s.repeat || 'none') === 'none' && s.date < today)).length +
           (cfg.bauShows || []).filter(b => fakePhone(b.phone)).length;
         if (phones) parts.push(`📞 ${phones} số điện thoại cần cập nhật`);
-        msgs.push({ title: `☀️ Hôm nay bạn có ${badge} sự kiện`, body: parts.join(' • '), tag: mk });
+        if (!badge && pn) parts.splice(0, 1, `Ngày mai: viên số ${Core.pillNo(cfg.pill, Core.addDays(today, 1))}`);
+        msgs.push({ title: badge > 0 ? `☀️ Hôm nay bạn có ${badge} sự kiện` : `💊 Hôm nay uống viên số ${pn}`, body: parts.join(' • '), tag: mk });
         morning = 'đã gửi';
       } else morning = 'hôm nay không có sự kiện, không gửi';
     }

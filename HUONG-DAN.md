@@ -210,6 +210,13 @@ Vào kho **kim1994** trên GitHub → **Add file** → **Upload files** → kéo
 - **Trang chủ, lịch show**: tên show màu xanh lá, **địa điểm chữ đỏ đậm** ngay bên dưới. Không hiện tên bầu show (bấm vào show mới thấy).
 - **Thu chi**: bấm nút đỏ **Thêm Thu Chi**, hoặc chọn ngày → bấm ô **Tiền tiệm tóc** / Tiền bo tiệm tóc / Tiền khác / Chi tiêu. (Hớt tóc và massage đã gộp thành **Tiền tiệm tóc**; số cũ vẫn được cộng vào đây.) ✏️ để sửa, 🗑️ để xóa. Cuối trang cũng có thống kê hôm nay / tuần / tháng.
 - **Báo cáo**: nút xanh **Theo tháng**, nút tím **Theo năm**. Có **doanh thu tiệm tóc**, tiền bo tiệm tóc riêng, thu show, thu khác, chi và tiết kiệm được bao nhiêu.
+- **Lịch show gộp theo ngày**: ngày có nhiều show (sáng, chiều, tối) chỉ hiện **1 khung**: ngày ở bên trái, các show xếp bên phải. Mỗi buổi có màu nền và viền riêng: **sáng cam**, **trưa cam đậm**, **chiều xanh dương**, **tối tím**. Tab Show và chi tiết ngày cũng gộp như vậy.
+- **Lịch uống thuốc (28 viên)** — vào **Cài đặt** (cần đăng nhập) → mục **💊 Lịch uống thuốc**:
+  1. Ô **Ngày**: để mặc định hôm nay (hoặc chọn ngày khác).
+  2. Ô **Ngày đó uống viên số**: chọn đúng viên đang uống (VD hôm nay 11 uống viên 20 → chọn **Viên số 20**). Dòng xem trước cho biết hôm nay và ngày mai là viên mấy.
+  3. Bấm **Lưu lịch uống thuốc**. Công tắc **ON/OFF** ở góc phải mục này để bật / tắt hiển thị.
+  - Bật ON: trang chủ hiện khung hồng **"Hôm nay uống Viên số 20 / 28"**, hàng 28 chấm (viên hôm nay tô đậm), viên ngày mai và ngày hết vỉ. Hết viên 28 thì ngày sau tự quay lại **viên 1**, tính đúng qua mọi tháng, năm. Chạm vào 1 ngày trên lịch cũng thấy ngày đó uống viên mấy. Bản tin thông báo buổi sáng cũng nhắc số viên.
+  - Chỉ hiện trên máy **đã đăng nhập**; người xem lịch show không đăng nhập sẽ không thấy.
 - **Tab Số TK** (số tài khoản ngân hàng):
   - Ai mở app cũng xem được, không cần đăng nhập.
   - Mỗi ngân hàng hiện **Tên Ngân Hàng**, **Chủ Tài Khoản**, **Số Tài Khoản** (chữ đỏ to) và **mã QR** (nếu có; không có thì ẩn).
