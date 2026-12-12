@@ -568,6 +568,15 @@
    "amount": 240000,
    "note": "",
    "updatedAt": 1797118489202
+  },
+  {
+   "id": "mxl1yvd1pay3d",
+   "date": "2026-12-12",
+   "type": "thu",
+   "cat": "tiemtoc",
+   "amount": 260000,
+   "note": "",
+   "updatedAt": 1797118523461
   }
  ]
 }
