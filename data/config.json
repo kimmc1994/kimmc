@@ -275,6 +275,32 @@
    },
    "createdAt": 1796534210074,
    "updatedAt": 1796917306510
+  },
+  {
+   "id": "mxlc460w2ecwg",
+   "name": "sinh nhật bạn sáng",
+   "host": "",
+   "bauId": "",
+   "bauName": "",
+   "address": "",
+   "map": "",
+   "phone": "",
+   "dateType": "am",
+   "date": "2026-12-18",
+   "lunar": {
+    "d": 10,
+    "m": 11,
+    "y": 2026,
+    "leap": 0
+   },
+   "time": "17:00",
+   "repeat": "none",
+   "received": 0,
+   "tip": 0,
+   "note": "",
+   "overrides": {},
+   "createdAt": 1797135566720,
+   "updatedAt": 1797135567170
   }
  ],
  "bauShows": [
