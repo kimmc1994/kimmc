@@ -577,6 +577,15 @@
    "amount": 260000,
    "note": "",
    "updatedAt": 1797118523461
+  },
+  {
+   "id": "mxlsnal2k6476",
+   "date": "2026-12-13",
+   "type": "thu",
+   "cat": "botiem",
+   "amount": 580000,
+   "note": "",
+   "updatedAt": 1797163332950
   }
  ]
 }
