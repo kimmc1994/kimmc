@@ -181,9 +181,16 @@
    "received": 1400000,
    "tip": 0,
    "note": "",
-   "overrides": {},
+   "overrides": {
+    "2026-12-12": {
+     "received": 1400000,
+     "tip": 0,
+     "status": "done",
+     "doneAt": 1797163547374
+    }
+   },
    "createdAt": 1795236347223,
-   "updatedAt": 1797163539727
+   "updatedAt": 1797163547810
   },
   {
    "id": "mwvxsdhrfwuli",
