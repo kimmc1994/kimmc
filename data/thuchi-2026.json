@@ -640,6 +640,15 @@
    "amount": 40000,
    "note": "",
    "updatedAt": 1797423583818
+  },
+  {
+   "id": "mxq3nso766o5j",
+   "date": "2026-12-16",
+   "type": "thu",
+   "cat": "tiemtoc",
+   "amount": 160000,
+   "note": "",
+   "updatedAt": 1797423696871
   }
  ]
 }
