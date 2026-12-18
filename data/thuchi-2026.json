@@ -667,6 +667,15 @@
    "amount": 150000,
    "note": "",
    "updatedAt": 1797561474552
+  },
+  {
+   "id": "mxsyg73ng90pr",
+   "date": "2026-12-18",
+   "type": "thu",
+   "cat": "botiem",
+   "amount": 240000,
+   "note": "",
+   "updatedAt": 1797596342771
   }
  ]
 }
