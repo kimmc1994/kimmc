@@ -305,9 +305,15 @@
    "received": 0,
    "tip": 0,
    "note": "",
-   "overrides": {},
+   "overrides": {
+    "2026-12-18": {
+     "cancelReason": "xong rồi",
+     "status": "cancel",
+     "doneAt": 1797632278553
+    }
+   },
    "createdAt": 1797135566720,
-   "updatedAt": 1797135567170
+   "updatedAt": 1797632278979
   },
   {
    "id": "mxohdmmnsyf6s",
