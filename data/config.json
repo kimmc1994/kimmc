@@ -155,9 +155,16 @@
    "received": 1000000,
    "tip": 0,
    "note": "khai trương nhà hàng",
-   "overrides": {},
+   "overrides": {
+    "2026-12-19": {
+     "received": 1000000,
+     "tip": 0,
+     "status": "done",
+     "doneAt": 1797854064449
+    }
+   },
    "createdAt": 1794985001580,
-   "updatedAt": 1794985001814
+   "updatedAt": 1797854064875
   },
   {
    "id": "mwpxdavrfse27",
