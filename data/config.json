@@ -330,7 +330,7 @@
    "bauName": "",
    "address": "",
    "map": "",
-   "phone": "",
+   "phone": "0365377876",
    "dateType": "am",
    "date": "2026-12-25",
    "lunar": {
@@ -339,14 +339,14 @@
     "y": 2026,
     "leap": 0
    },
-   "time": "04:00",
+   "time": "16:00",
    "repeat": "none",
    "received": 800000,
    "tip": 0,
    "note": "",
    "overrides": {},
    "createdAt": 1797900742100,
-   "updatedAt": 1797900742542
+   "updatedAt": 1797900890837
   }
  ],
  "bauShows": [
