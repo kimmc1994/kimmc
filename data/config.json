@@ -321,6 +321,32 @@
    "overrides": {},
    "createdAt": 1797325804751,
    "updatedAt": 1797325806986
+  },
+  {
+   "id": "mxxzoj4kqpmjr",
+   "name": "tiệc thôi nôi",
+   "host": "",
+   "bauId": "",
+   "bauName": "",
+   "address": "",
+   "map": "",
+   "phone": "",
+   "dateType": "am",
+   "date": "2026-12-25",
+   "lunar": {
+    "d": 17,
+    "m": 11,
+    "y": 2026,
+    "leap": 0
+   },
+   "time": "04:00",
+   "repeat": "none",
+   "received": 800000,
+   "tip": 0,
+   "note": "",
+   "overrides": {},
+   "createdAt": 1797900742100,
+   "updatedAt": 1797900742542
   }
  ],
  "bauShows": [
