@@ -685,6 +685,15 @@
    "amount": 235000,
    "note": "",
    "updatedAt": 1797631924724
+  },
+  {
+   "id": "my5p6022zrayx",
+   "date": "2026-12-27",
+   "type": "thu",
+   "cat": "botiem",
+   "amount": 50000,
+   "note": "",
+   "updatedAt": 1798366810826
   }
  ]
 }
