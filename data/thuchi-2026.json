@@ -694,6 +694,15 @@
    "amount": 50000,
    "note": "",
    "updatedAt": 1798366826879
+  },
+  {
+   "id": "my5p771gpczay",
+   "date": "2026-12-26",
+   "type": "thu",
+   "cat": "tiemtoc",
+   "amount": 170000,
+   "note": "",
+   "updatedAt": 1798366866532
   }
  ]
 }
