@@ -730,6 +730,15 @@
    "amount": 340000,
    "note": "",
    "updatedAt": 1798473469026
+  },
+  {
+   "id": "my7gp2nse95fy",
+   "date": "2026-12-28",
+   "type": "thu",
+   "cat": "tiemtoc",
+   "amount": 210000,
+   "note": "",
+   "updatedAt": 1798473516472
   }
  ]
 }
