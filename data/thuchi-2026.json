@@ -712,6 +712,15 @@
    "amount": 320000,
    "note": "",
    "updatedAt": 1798432067609
+  },
+  {
+   "id": "my6s0we720hoy",
+   "date": "2026-12-27",
+   "type": "thu",
+   "cat": "botiem",
+   "amount": 170000,
+   "note": "",
+   "updatedAt": 1798432077823
   }
  ]
 }
