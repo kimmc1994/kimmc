@@ -757,6 +757,15 @@
    "amount": 80000,
    "note": "",
    "updatedAt": 1798544894271
+  },
+  {
+   "id": "mya03un25dunf",
+   "date": "2026-12-30",
+   "type": "thu",
+   "cat": "botiem",
+   "amount": 170000,
+   "note": "",
+   "updatedAt": 1798627050974
   }
  ]
 }
