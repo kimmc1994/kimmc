@@ -775,6 +775,15 @@
    "amount": 190000,
    "note": "",
    "updatedAt": 1798627073482
+  },
+  {
+   "id": "mybg82gdq7kp2",
+   "date": "2026-12-31",
+   "type": "thu",
+   "cat": "botiem",
+   "amount": 220000,
+   "note": "",
+   "updatedAt": 1798714587757
   }
  ]
 }
