@@ -784,6 +784,15 @@
    "amount": 220000,
    "note": "",
    "updatedAt": 1798714587757
+  },
+  {
+   "id": "mybg8jjayvxkr",
+   "date": "2026-12-31",
+   "type": "thu",
+   "cat": "tiemtoc",
+   "amount": 255000,
+   "note": "",
+   "updatedAt": 1798714609894
   }
  ]
 }
