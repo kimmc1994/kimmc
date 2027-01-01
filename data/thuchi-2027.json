@@ -10,6 +10,15 @@
    "amount": 710000,
    "note": "",
    "updatedAt": 1798816825453
+  },
+  {
+   "id": "myd542jydefhi",
+   "date": "2027-01-01",
+   "type": "thu",
+   "cat": "tiemtoc",
+   "amount": 340000,
+   "note": "",
+   "updatedAt": 1798816857838
   }
  ]
 }
